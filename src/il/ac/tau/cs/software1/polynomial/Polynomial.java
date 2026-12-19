@@ -61,7 +61,15 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if (n >= coefficients.length) {
+			// Make room for x^n: the new cells in between are zeros
+			double[] longer = new double[n + 1];
+			for (int i = 0; i < coefficients.length; i++) {
+				longer[i] = coefficients[i];
+			}
+			coefficients = longer;
+		}
+		coefficients[n] = c;
 	}
 
 	/*
