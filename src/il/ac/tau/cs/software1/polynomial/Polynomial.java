@@ -121,8 +121,16 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		int degree = getDegree();
+		if (degree == 0) {
+			// The derivative of a constant is the zero polynomial
+			return new Polynomial();
+		}
+		double[] derivative = new double[degree];
+		for (int i = 1; i <= degree; i++) {
+			derivative[i - 1] = i * coefficients[i];
+		}
+		return new Polynomial(derivative);
 	}
 
 	/*
