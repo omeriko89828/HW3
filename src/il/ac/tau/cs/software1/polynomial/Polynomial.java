@@ -104,8 +104,13 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double value = 0.0;
+		double power = 1.0; // x^i
+		for (int i = 0; i <= getDegree(); i++) {
+			value += coefficients[i] * power;
+			power *= x;
+		}
+		return value;
 	}
 
 	/*
